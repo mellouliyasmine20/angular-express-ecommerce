@@ -1,0 +1,41 @@
+<div class="mt-4">
+  <h2>Edit Product #{{ productId }}</h2>
+
+  @if (!loaded()) {
+    <p class="text-muted">Loading product...</p>
+  }
+
+  <form [hidden]="!loaded()" [formGroup]="productForm" (ngSubmit)="onSubmit()">
+    <div class="mb-3">
+      <label for="name" class="form-label">Name</label>
+      <input id="name" type="text" formControlName="name" class="form-control">
+      @if (productForm.controls.name.invalid && productForm.controls.name.touched) {
+        <small class="text-danger">Product name is required.</small>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label for="price" class="form-label">Price</label>
+      <div class="input-group">
+        <span class="input-group-text">$</span>
+        <input id="price" type="number" formControlName="price" class="form-control">
+      </div>
+      @if (productForm.controls.price.touched) {
+        @if (productForm.controls.price.hasError('required')) {
+          <small class="text-danger">Price is required.</small>
+        }
+        @if (productForm.controls.price.hasError('min')) {
+          <small class="text-danger">Price must be greater than zero.</small>
+        }
+      }
+    </div>
+
+    <div class="mb-3">
+      <label for="description" class="form-label">Description</label>
+      <textarea id="description" formControlName="description" class="form-control" rows="3"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-warning" [disabled]="productForm.invalid">Update Product</button>
+    <a routerLink="/products" class="btn btn-secondary ms-2">Cancel</a>
+  </form>
+</div>
